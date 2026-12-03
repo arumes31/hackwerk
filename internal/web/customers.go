@@ -180,7 +180,6 @@ func jobForm(service *customers.Service, page templates.PageData, csrfCookie str
 			renderCustomerError(response, request, page, logger, err, "Kundenakte nicht verfügbar")
 			return
 		}
-		detail.PageRequestID = middleware.GetReqID(request.Context())
 		if detail.Customer.ArchivedAt != nil {
 			render(response, request, templates.Error(page, http.StatusConflict, "Kunde archiviert", "Für einen archivierten Kunden kann kein Auftrag angelegt werden."), http.StatusConflict, logger)
 			return
