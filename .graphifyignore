@@ -1,0 +1,12 @@
+# Vendored third-party bundles (MapLibre GL, FullCalendar)
+/web/assets/static/maplibre-gl-csp.js
+/web/assets/static/maplibre-gl-csp-worker.js
+/web/assets/static/maplibre-gl.css
+/web/assets/static/fullcalendar.min.js
+/web/assets/static/fullcalendar-theme.min.js
+# Minified build output of web/assets/src (make assets)
+/web/assets/static/app.js
+/web/assets/static/login-background.js
+/web/assets/static/login-background-loader.js
+# sqlc-generated Go; the source of truth is db/queries and db/migrations
+/internal/adapters/postgres/dbgen/
