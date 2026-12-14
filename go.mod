@@ -1,6 +1,6 @@
 module example.invalid/hackplan
 
-go 1.27.4
+go 1.27.5
 
 tool (
 	github.com/a-h/templ/cmd/templ
@@ -22,8 +22,8 @@ require (
 	github.com/pquerna/otp v1.5.0
 	github.com/pressly/goose/v3 v3.30.1
 	go.yaml.in/yaml/v3 v3.0.6
-	golang.org/x/crypto v0.59.0
-	golang.org/x/net v0.62.0
+	golang.org/x/crypto v0.60.0
+	golang.org/x/net v0.64.0
 )
 
 require (
