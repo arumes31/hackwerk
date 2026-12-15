@@ -104,7 +104,7 @@ func TestProductionComposeHealthAndProviderSecretContracts(t *testing.T) {
 
 func TestBuildAndPostgresImagesAreDigestPinned(t *testing.T) {
 	t.Parallel()
-	const goImage = "golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea"
+	const goImage = "golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f"
 	const postgresImage = "postgres:18.6-alpine@sha256:9ba53c7d41ea093baf5c1ba635ba5434c4f979880527d49bb7d9237d3193085b"
 
 	if !strings.Contains(repositoryFile(t, "Dockerfile"), goImage) {
