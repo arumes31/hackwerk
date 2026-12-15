@@ -105,7 +105,7 @@ func TestProductionComposeHealthAndProviderSecretContracts(t *testing.T) {
 func TestBuildAndPostgresImagesAreDigestPinned(t *testing.T) {
 	t.Parallel()
 	const goImage = "golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f"
-	const postgresImage = "postgres:18.6-alpine@sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395"
+	const postgresImage = "postgres:18.6-alpine@sha256:9ba53c7d41ea093baf5c1ba635ba5434c4f979880527d49bb7d9237d3193085b"
 
 	if !strings.Contains(repositoryFile(t, "Dockerfile"), goImage) {
 		t.Fatal("Go builder image is not pinned to the reviewed multi-architecture digest")
