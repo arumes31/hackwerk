@@ -1,15 +1,22 @@
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
+  <img src=".github/assets/banner-light.svg" width="100%" alt="HackWerk: Einsatzplanung für Hackaufträge">
+</picture>
+</div>
+
 # HackWerk – Einsatzplanung für Hackaufträge
 
-Dieses Paket übersetzt die fachlichen Anforderungen für eine Terminplanungs-App rund um Hackmaschine, Transport, Fahrer, Kunden und Warteliste in eine ausführbare Codex-Arbeitsstruktur.
+HackWerk plant Hackaufträge, Fahrzeuge, Fahrer, Termine und die Warteliste in einer gemeinsamen Weboberfläche.
 
 **Produktname:** `HackWerk`  
 **Technische Zielrichtung:** Go, PostgreSQL, Docker, responsive Weboberfläche, deutschsprachige UI (`de-AT`), Zeitzone `Europe/Vienna`.
 
 Der Arbeitsname ist vollständig konfigurierbar. Weitere Namensideen stehen in `reference/naming-ideas.md`.
 
-## Schnellstart der Anwendung
+## Schnellstart: lokaler Compose-Build
 
-Vorausgesetzt werden Docker Engine und Docker Compose. Browser-Assets liegen als geprüfte statische Dateien im Repository und werden direkt in das Go-Binary eingebettet; weder Build noch Laufzeit benötigen Node, npm oder ein CDN.
+Aus dem ausgecheckten Repository: Docker Engine und Docker Compose sind erforderlich. Dieser Start baut das Image lokal; er zieht kein veröffentlichtes HackWerk-Image. Browser-Assets liegen als geprüfte statische Dateien im Repository und werden direkt in das Go-Binary eingebettet; weder Build noch Laufzeit benötigen Node, npm oder ein CDN.
 
 ```bash
 cp .env.example .env
@@ -29,6 +36,24 @@ Die Weboberfläche wird lokal nur auf `127.0.0.1` veröffentlicht, weil die Entw
 PostgreSQL wird absichtlich nicht am Host veröffentlicht. Compose legt getrennte lokale Rollen für Migrationen und den eingeschränkten App-Betrieb an. Die Kennwörter sind klar als reine Entwicklungswerte markiert.
 
 E-Mail verwendet ausschließlich einen extern konfigurierten SMTP-Dienst für den Versand. Lokal ist Mailversand standardmäßig deaktiviert; automatisierte Tests verwenden einen injizierten Fake-SMTP-Adapter und benötigen weder einen Mail-Container noch echte Zugangsdaten. E-Mail-Empfang ist nicht vorgesehen.
+
+## Produktions-Installation mit Registry-Image
+
+Die [Produktionsvorlage](compose.prod.example.yaml) ist kein Ersatz für die
+lokale `compose.yaml`. Sie verlangt in `HACKWERK_IMAGE` ausdrücklich ein zuvor
+geprüftes Image aus der Registry. App, Worker und Migrationen nutzen denselben
+Wert. Das [öffentliche GHCR-Image](https://github.com/arumes31/hackwerk/pkgs/container/hackwerk)
+bietet `linux/amd64` und `linux/arm64`. Der Publish-Workflow setzt `:latest` auf
+`main`; der Alias bleibt beweglich. Ein geprüfter, unveränderlicher Stand für
+`HACKWERK_IMAGE` ist beispielsweise:
+
+```dotenv
+HACKWERK_IMAGE=ghcr.io/arumes31/hackwerk@sha256:d9a6442fc7f965342eeb6415a2653c84f9d0e7a7873d050e107996c153aaba1e
+```
+
+Prüfe Digest, Release und Konfiguration vor dem Produktiveinsatz. Konfiguriere HTTPS, Hostname und Secrets nach den
+Kommentaren der Vorlage; die Zugangsdaten aus dem lokalen Beispiel sind nur für
+die Entwicklung vorgesehen.
 
 ## Entwicklungsbefehle
 
